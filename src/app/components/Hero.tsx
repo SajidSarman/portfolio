@@ -26,8 +26,8 @@ const Hero = () => {
 
                     <div className="flex flex-wrap gap-4 justify-center md:justify-start items-center">
                         <a
-                            href="#"
-                            onClick={(e) => e.preventDefault()}
+                            href="/resume.pdf"
+                            download="Sajid-Sarman-Resume.pdf"
                             className="px-6 py-3 bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm transition shadow-lg"
                         >
                             Download Resume

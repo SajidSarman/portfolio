@@ -8,9 +8,9 @@ interface Project {
   name: string;
   description: string;
   techStack: string[];
-  imageSrc: string;
-  liveLink: string;
-  githubLink: string;
+  imageSrc?: string;
+  liveLink?: string;
+  githubLink?: string;
   challenges: string;
   futureImprovements: string;
 }
@@ -21,6 +21,28 @@ const Projects = () => {
   const projectData: Project[] = [
     {
       id: 1,
+      name: 'SalonBook',
+      description: 'A role-based salon appointment and management platform for customers and admins.',
+      techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', "Express.js", "MongoDB", "JWT"],
+      imageSrc: '/projects/SalonBook.png',
+      liveLink: 'https://salonbook-s-sarman.vercel.app/',
+      githubLink: 'https://github.com/SajidSarman/SalonBook',
+      challenges: 'Role-based access control for different user types.',
+      futureImprovements: 'Add a light theme.'
+    },
+    {
+      id: 2,
+      name: 'StudioSpace',
+      description: 'A marketplace for booking creative studios, helping hosts showcase and manage their spaces.',
+      techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', "Express.js", "MongoDB", "JWT"],
+      imageSrc: '/projects/StudioSpace.png',
+      liveLink: 'https://studiospace-b14-a08-s-sarman.vercel.app/',
+      githubLink: 'https://github.com/SajidSarman/b14-a08',
+      challenges: 'Implementing the booking logic and ensuring data consistency.',
+      futureImprovements: 'Improve the font.'
+    },
+    {
+      id: 3,
       name: 'Bazar Dor',
       description: 'A Bangla-language web app for checking current prices of everyday products.',
       techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Better Auth with MongoDB'],
@@ -31,7 +53,7 @@ const Projects = () => {
       futureImprovements: 'Polish the UI and add a dark theme.'
     },
     {
-      id: 2,
+      id: 4,
       name: 'FITLOG',
       description: 'A simple and fast workout tracking dashboard to browse exercises, plan your daily lifts, and save workouts for later.',
       techStack: ['Next.js', 'Tailwind CSS', 'TypeScript'],
@@ -43,7 +65,7 @@ const Projects = () => {
       futureImprovements: 'Add local storage to save workouts and a search bar to find exercises.'
     },
     {
-      id: 3,
+      id: 5,
       name: 'DevStack',
       description: 'A simple DevStack application to manage your development technologies.',
       techStack: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vite'],
@@ -52,7 +74,8 @@ const Projects = () => {
       githubLink: 'https://github.com/SajidSarman/B14-A05',
       challenges: 'Managing state updates across the application.',
       futureImprovements: 'Add a dark theme.'
-    }
+    },
+    
   ];
 
   return (
@@ -74,13 +97,19 @@ const Projects = () => {
             <div key={project.id} className="bg-neutral-800/50 rounded-xl border border-neutral-800 flex flex-col justify-between overflow-hidden shadow-lg">
 
               <div className="relative h-48 w-full bg-neutral-800 border-b border-neutral-800">
-                <Image
-                  src={project.imageSrc}
-                  alt={`${project.name} Screenshot`}
-                  width={400}
-                  height={250}
-                  className="w-full h-full object-cover object-top"
-                />
+                {project.imageSrc ? (
+                  <Image
+                    src={project.imageSrc}
+                    alt={`${project.name} Screenshot`}
+                    width={400}
+                    height={250}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="h-full w-full flex items-center justify-center bg-neutral-700/40">
+                    <span className="text-xs text-neutral-500 font-mono">[ {project.name} Thumbnail ]</span>
+                  </div>
+                )}
               </div>
 
               {/* Fallback Image Block */}
@@ -138,35 +167,45 @@ const Projects = () => {
                   <h4 className="font-semibold text-white uppercase text-xs tracking-wider mb-1">Description</h4>
                   <p>{selectedProject.description}</p>
                 </div>
-                <div>
-                  <h4 className="font-semibold text-white uppercase text-xs tracking-wider mb-1">Challenges Faced</h4>
-                  <p>{selectedProject.challenges}</p>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white uppercase text-xs tracking-wider mb-1">Future Plans & Improvements</h4>
-                  <p>{selectedProject.futureImprovements}</p>
-                </div>
+                {selectedProject.challenges && (
+                  <div>
+                    <h4 className="font-semibold text-white uppercase text-xs tracking-wider mb-1">Challenges Faced</h4>
+                    <p>{selectedProject.challenges}</p>
+                  </div>
+                )}
+                {selectedProject.futureImprovements && (
+                  <div>
+                    <h4 className="font-semibold text-white uppercase text-xs tracking-wider mb-1">Future Plans & Improvements</h4>
+                    <p>{selectedProject.futureImprovements}</p>
+                  </div>
+                )}
               </div>
 
               {/*links*/}
-              <div className="pt-4 border-t border-neutral-800 grid grid-cols-2 gap-4">
-                <a
-                  href={selectedProject.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-center py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg text-sm transition"
-                >
-                  Live Preview
-                </a>
-                <a
-                  href={selectedProject.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-center py-2.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-medium rounded-lg text-sm border border-neutral-700 transition"
-                >
-                  GitHub Link
-                </a>
-              </div>
+              {(selectedProject.liveLink || selectedProject.githubLink) && (
+                <div className="pt-4 border-t border-neutral-800 flex flex-wrap gap-4">
+                  {selectedProject.liveLink && (
+                    <a
+                      href={selectedProject.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 text-center py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg text-sm transition"
+                    >
+                      Live Preview
+                    </a>
+                  )}
+                  {selectedProject.githubLink && (
+                    <a
+                      href={selectedProject.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 text-center py-2.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-medium rounded-lg text-sm border border-neutral-700 transition"
+                    >
+                      GitHub Link
+                    </a>
+                  )}
+                </div>
+              )}
 
             </div>
           </div>

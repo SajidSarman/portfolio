@@ -2,9 +2,8 @@ import React from 'react';
 import { FiMail, FiPhone } from 'react-icons/fi';
 
 const Contact = () => {
-  const emailAddress = 'sajid244113@gmail.com';
-  const phoneNumber = '+880 1827356445';
-//   const whatsappNumber = '+880 1234-567890';
+  const emailAddress = process.env.email;
+  const phoneNumber = process.env.phone;
 
   return (
     <footer id="contact" className="bg-neutral-950 text-white border-t border-neutral-800">
